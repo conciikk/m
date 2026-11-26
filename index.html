@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a1f4d">
+<title>Desde o nosso primeiro “Eu te amo” ❤️</title>
+
+<style>/* 
+      COR E TIPOGRAFIA
+     */
+  :root {
+  
+    --rosa-claro: #ffd1e3;
+    --rosa: #ff8fb8;
+    --vinho: #7a1f4d;
+    --lilas: #b48ae0;
+    --creme: #fff4f8;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  /* 
+      GRADIENTE 
+      */
+  body {
+    font-family: var(--serif);
+    color: var(--creme);
+    background: linear-gradient(160deg, #c2417a 0%, #8e3a9e 55%, #4a2a7a 100%);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;              /* evita rolagem desnecessária */
+    display: flex;
+    align-items: center;           /* centraliza na vertical */
+    justify-content: center;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  }
+
+  /* 
+     CORAÇÕES FLUTUANDO 
+      */
+  .coracoes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .coracao {
+    position: absolute;
+    bottom: -10vh;
+    color: var(--rosa-claro);
+    opacity: 0;
+    animation: subir linear infinite;
+  }
+  @keyframes subir {
+    0%   { transform: translateY(0) translateX(0) rotate(-8deg); opacity: 0; }
+    10%  { opacity: .55; }
+    50%  { transform: translateY(-55vh) translateX(18px) rotate(8deg); }
+    90%  { opacity: .35; }
+    100% { transform: translateY(-115vh) translateX(-14px) rotate(-6deg); opacity: 0; }
+  }
+
+  /* 
+      PRINCIPAL
+      */
+  main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 6.2vw, 2.1rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.25;
+    text-wrap: balance;
+    margin-bottom: 10px;
+  }
+
+  .data-ref {
+    font-size: 1rem;
+    color: var(--rosa-claro);
+    letter-spacing: .02em;
+    margin-bottom: 30px;
+  }
+
+  /* 
+      3 colunas x 2 linhas
+      */
+  .contador {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px 8px;
+    margin-bottom: 26px;
+  }
+
+  .unidade {
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 209, 227, .35);
+  }
+
+  .numero {
+    display: block;
+    font-size: clamp(2.4rem, 12.5vw, 3.6rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;   
+    font-weight: 400;
+    color: #fff;
+  }
+
+  .rotulo {
+    display: block;
+    margin-top: 6px;
+    font-size: .95rem;
+    font-style: italic;
+    color: var(--rosa-claro);
+  }
+
+  /*  segundos , suavemente,  */
+  .pulsa .numero { animation: batida 1s ease-in-out infinite; }
+  @keyframes batida {
+    0%, 100% { transform: scale(1);    opacity: 1; }
+    50%      { transform: scale(1.08); opacity: .85; }
+  }
+
+  .total {
+    font-size: .95rem;
+    color: var(--rosa-claro);
+    margin-bottom: 14px;
+  }
+
+  .continua {
+    font-size: 1.5rem;
+    font-style: italic;
+  }
+  .continua::after {
+    content: " ❤";
+    display: inline-block;
+    color: var(--rosa);
+    animation: batida 1.4s ease-in-out infinite;
+  }
+
+  /* (data ainda no futuro) */
+  .fallback {
+    display: none;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.4;
+    margin: 20px 0;
+  }
+
+  /* Estado "futuro" */
+  body.futuro .contador,
+  body.futuro .total,
+  body.futuro .continua { display: none; }
+  body.futuro .fallback { display: block; }
+
+  
+  @media (prefers-reduced-motion: reduce) {
+    .coracao, .pulsa .numero, .continua::after { animation: none; }
+    .coracao { opacity: .3; }
+  }
+
+  /*(celular deitado) */
+  @media (max-height: 520px) {
+    .data-ref { margin-bottom: 14px; }
+    .contador { gap: 12px 8px; margin-bottom: 12px; }
+    .numero { font-size: 2rem; }
+  }
+</style>
+</head>
+
+<body>
+  <!-- Camada  corações  -->
+  <div class="coracoes" id="coracoes" aria-hidden="true"></div>
+
+  <main>
+    <h1>Desde o nosso primeiro “Eu te amo” ❤️</h1>
+    <p class="data-ref" id="dataRef"></p>
+
+    <!-- Contador em tempo real -->
+    <section class="contador" aria-live="off">
+      <div class="unidade"><span class="numero" id="anos">0</span><span class="rotulo" id="rAnos">anos</span></div>
+      <div class="unidade"><span class="numero" id="meses">0</span><span class="rotulo" id="rMeses">meses</span></div>
+      <div class="unidade"><span class="numero" id="dias">0</span><span class="rotulo" id="rDias">dias</span></div>
+      <div class="unidade"><span class="numero" id="horas">0</span><span class="rotulo" id="rHoras">horas</span></div>
+      <div class="unidade"><span class="numero" id="minutos">0</span><span class="rotulo" id="rMinutos">minutos</span></div>
+      <div class="unidade pulsa"><span class="numero" id="segundos">0</span><span class="rotulo" id="rSegundos">segundos</span></div>
+    </section>
+
+    <p class="total" id="total"></p>
+    <p class="continua">E contando...</p>
+
+    <!-- Aparece só se a data de referência ainda não chegou -->
+    <p class="fallback">Ainda não chegou... mas o amor já existe 💕</p>
+  </main>
+
+<script>
+  
+  const ANO_REF = 2026;   // para usar o ano corrente: new Date().getFullYear()
+  const MES_REF = 10;     // novembro
+  const DIA_REF = 7;
+
+  const referencia = new Date(ANO_REF, MES_REF, DIA_REF, 0, 0, 0);
+
+  const MESES = ["janeiro","fevereiro","março","abril","maio","junho",
+                 "julho","agosto","setembro","outubro","novembro","dezembro"];
+
+  /* Atalho para buscar elementos pelo id */
+  const $ = (id) => document.getElementById(id);
+
+  /* Mostra a data de referência por extenso: "7 de novembro de 2025" */
+  $("dataRef").textContent =
+    `${DIA_REF} de ${MESES[MES_REF]} de ${ANO_REF}`;
+ 
+  /* Singular / plural dos rótulos */
+  function plural(n, singular, pluralTxt) {
+    return n === 1 ? singular : pluralTxt;
+  }
+
+  /* Soma anos/meses a uma data (sem estourar o fim do mês) */
+  function somar(data, anos, meses) {
+    const d = new Date(data);
+    d.setDate(1);
+    d.setFullYear(d.getFullYear() + anos, d.getMonth() + meses);
+    const ultimoDia = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(data.getDate(), ultimoDia));
+    return d;
+  }
+
+  
+  function atualizar() {
+    const agora = new Date();
+
+    /* Data ainda no futuro: mostra a mensagem de fallback */
+    if (agora < referencia) {
+      document.body.classList.add("futuro");
+      return;
+    }
+    document.body.classList.remove("futuro");
+
+    /* Anos completos */
+    let anos = agora.getFullYear() - referencia.getFullYear();
+    if (somar(referencia, anos, 0) > agora) anos--;
+
+    /* Meses completos depois dos anos */
+    let meses = (agora.getFullYear() - referencia.getFullYear()) * 12
+              + (agora.getMonth() - referencia.getMonth()) - anos * 12;
+    if (somar(referencia, anos, meses) > agora) meses--;
+
+    /* O que sobra vira dias, horas, minutos e segundos */
+    const ponto = somar(referencia, anos, meses);
+    let resto = Math.floor((agora - ponto) / 1000);
+
+    const dias = Math.floor(resto / 86400);  resto %= 86400;
+    const horas = Math.floor(resto / 3600);  resto %= 3600;
+    const minutos = Math.floor(resto / 60);
+    const segundos = resto % 60;
+
+    /* Escreve na tela */
+    $("anos").textContent = anos;
+    $("meses").textContent = meses;
+    $("dias").textContent = dias;
+    $("horas").textContent = horas;
+    $("minutos").textContent = String(minutos).padStart(2, "0");
+    $("segundos").textContent = String(segundos).padStart(2, "0");
+
+    $("rAnos").textContent = plural(anos, "ano", "anos");
+    $("rMeses").textContent = plural(meses, "mês", "meses");
+    $("rDias").textContent = plural(dias, "dia", "dias");
+    $("rHoras").textContent = plural(horas, "hora", "horas");
+    $("rMinutos").textContent = plural(minutos, "minuto", "minutos");
+    $("rSegundos").textContent = plural(segundos, "segundo", "segundos");
+
+    /* Linha extra: total de dias vividos juntos desde então */
+    const totalDias = Math.floor((agora - referencia) / 86400000);
+    $("total").textContent =
+      `${totalDias.toLocaleString("pt-BR")} ${plural(totalDias, "dia", "dias")} de amor`;
+  }
+
+  atualizar();
+  setInterval(atualizar, 1000);
+
+  /* ============================================================
+     CORAÇÕES FLUTUANTES: posição, tamanho e velocidade aleatórios
+     ============================================================ */
+  (function criarCoracoes() {
+    const caixa = $("coracoes");
+    const quantidade = 18;
+    for (let i = 0; i < quantidade; i++) {
+      const c = document.createElement("span");
+      c.className = "coracao";
+      c.textContent = "❤";
+      c.style.left = Math.random() * 100 + "%";
+      c.style.fontSize = (12 + Math.random() * 22) + "px";
+      c.style.animationDuration = (9 + Math.random() * 10) + "s";
+      c.style.animationDelay = (-Math.random() * 18) + "s";
+      caixa.appendChild(c);
+    }
+  })();
+</script>
+
+
+</body>
+</html>
